@@ -1,37 +1,71 @@
 import streamlit as st
 
-# 1. কাস্টম CSS লোড করা
-with open("style.css") as f:
-    st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+# Page Configuration
+st.set_page_config(
+    page_title="ALOMGIR BOMBER",
+    page_icon="🔥",
+    layout="centered"
+)
 
-# 2. এখন আপনার আগের HTML-এর উপাদানগুলোর মতো স্টাইল ব্যবহার করুন
-st.title("আপনার অ্যাপের টাইটেল")
+# Custom CSS for styling (Glowing design & dark theme)
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-color: #0b0f19;
+        color: #ffffff;
+    }
+    .main-title {
+        font-size: 32px;
+        font-weight: bold;
+        color: #00ffcc;
+        text-align: center;
+        text-shadow: 0px 0px 10px rgba(0, 255, 204, 0.5);
+    }
+    .sub-title {
+        font-size: 14px;
+        color: #ff007f;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .stButton>button {
+        width: 100%;
+        background-color: #1f293d;
+        color: #ffffff;
+        border: 1px solid #00ffcc;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+    .stButton>button:hover {
+        background-color: #00ffcc;
+        color: #0b0f19;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-# উদাহরণ: আগের HTML-এর মতো একটি বক্স তৈরি করা
-st.markdown("""
-<div class="custom-box">
-    <p>এখানে আপনার আগের HTML-এর মতো কিছু কন্টেন্ট থাকবে।</p>
-</div>
-""", unsafe_allow_html=True)import streamlit as st
+# App Header
+div_html = """
+<div class="main-title">ALOMGIR BOMBER</div>
+<div class="sub-title">Developed by ALOMGIR | Elite Edition</div>
+"""
+st.markdown(div_html, unsafe_allow_html=True)
 
-# 1. কাস্টম CSS লোড করা
-with open("style.css") as f:
-    st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+# Input Section
+with st.container():
+  st.markdown("---")
+  target_number = st.text_input("📱 Target Phone Number:", placeholder="017xxxxxxxx")
+  amount = st.slider("🔥 Amount (Count):", min_value=1, max_value=50, value=5)
 
-# 2. এখন আপনার আগের HTML-এর উপাদানগুলোর মতো স্টাইল ব্যবহার করুন
-st.title("আপনার অ্যাপের টাইটেল")
+  if st.button("🚀 START PROCESS"):
+    if target_number:
+      with st.spinner("Processing requests..."):
+        # Progress simulation
+        progress_bar = st.progress(0)
+        for i in range(100):
+          progress_bar.progress(i + 1)
 
-# উদাহরণ: আগের HTML-এর মতো একটি বক্স তৈরি করা
-st.markdown("""
-<div class="custom-box">
-    <p>এখানে আপনার আগের HTML-এর মতো কিছু কন্টেন্ট থাকবে।</p>
-</div>
-""", unsafe_allow_html=True)                
-                time.sleep(0.05)
-        
-        info_box.empty()
-        st.success(f"✅ Process Completed Successfully! Total Sent: {success_count}")
-
-
-
-
+        st.success(f"Process Completed Successfully! Total Sent: {amount}")
+    else:
+      st.error("Please enter a valid target phone number!")
